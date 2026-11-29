@@ -331,4 +331,107 @@ export const SCENES = {
     ], [90, 84, 76]);
     fillRect(cv, x + Math.round(w * 0.7), y + Math.round(h * 0.82), Math.round(w * 0.08), Math.round(h * 0.05), INK);
   },
+
+  // 13. Tirana protest: crowd with a placard, ministry burning, smoke.
+  protest(cv, x, y, w, h) {
+    skyGround(cv, x, y, w, h, [190, 198, 205], [120, 118, 112], 0.6);
+    // Ministry block with columns.
+    fillRect(cv, x + Math.round(w * 0.55), y + Math.round(h * 0.22), Math.round(w * 0.36), Math.round(h * 0.42), [232, 220, 200]);
+    for (let i = 0; i < 3; i++) {
+      fillRect(cv, x + Math.round(w * (0.6 + i * 0.1)), y + Math.round(h * 0.3), Math.round(w * 0.04), Math.round(h * 0.34), INK);
+    }
+    // Flames on the roof.
+    fillPoly(cv, [
+      [x + Math.round(w * 0.6), y + Math.round(h * 0.24)],
+      [x + Math.round(w * 0.66), y + Math.round(h * 0.06)],
+      [x + Math.round(w * 0.72), y + Math.round(h * 0.24)],
+    ], VERM);
+    fillPoly(cv, [
+      [x + Math.round(w * 0.74), y + Math.round(h * 0.24)],
+      [x + Math.round(w * 0.8), y + Math.round(h * 0.1)],
+      [x + Math.round(w * 0.86), y + Math.round(h * 0.24)],
+    ], YELLOW);
+    // Smoke.
+    fillCircle(cv, x + Math.round(w * 0.68), y + Math.round(h * 0.12), Math.round(h * 0.08), [110, 110, 108]);
+    fillCircle(cv, x + Math.round(w * 0.8), y + Math.round(h * 0.06), Math.round(h * 0.07), [130, 130, 128]);
+    // Crowd with one placard.
+    for (let i = 0; i < 6; i++) {
+      person(cv, x + Math.round(w * (0.1 + i * 0.09)), y + Math.round(h * 0.72), 1.2, INK, i % 2 ? TEAL : VERM);
+    }
+    fillRect(cv, x + Math.round(w * 0.3), y + Math.round(h * 0.42), Math.round(w * 0.16), Math.round(h * 0.12), WHITE);
+    line(cv, x + Math.round(w * 0.38), y + Math.round(h * 0.54), x + Math.round(w * 0.38), y + Math.round(h * 0.72), INK);
+  },
+
+  // 14. Falklands oil rig: platform at sea, derrick, flare.
+  oilrig(cv, x, y, w, h) {
+    skyGround(cv, x, y, w, h, SKY, [52, 110, 164], 0.55);
+    fillRect(cv, x, y + Math.round(h * 0.55), w, h - Math.round(h * 0.55), [52, 110, 164]);
+    for (let i = 0; i < 3; i++) {
+      const wy = y + Math.round(h * (0.62 + i * 0.1));
+      line(cv, x + 4 + i * 6, wy, x + w - 6 - i * 4, wy, [180, 220, 225]);
+    }
+    // Legs.
+    fillRect(cv, x + Math.round(w * 0.24), y + Math.round(h * 0.42), Math.round(w * 0.05), Math.round(h * 0.4), INK);
+    fillRect(cv, x + Math.round(w * 0.66), y + Math.round(h * 0.42), Math.round(w * 0.05), Math.round(h * 0.4), INK);
+    // Deck.
+    fillRect(cv, x + Math.round(w * 0.16), y + Math.round(h * 0.38), Math.round(w * 0.62), Math.round(h * 0.08), [60, 60, 64]);
+    // Derrick.
+    fillPoly(cv, [
+      [x + Math.round(w * 0.4), y + Math.round(h * 0.38)],
+      [x + Math.round(w * 0.5), y + Math.round(h * 0.08)],
+      [x + Math.round(w * 0.6), y + Math.round(h * 0.38)],
+    ], INK);
+    // Flare.
+    burst(cv, x + Math.round(w * 0.5), y + Math.round(h * 0.08), Math.round(h * 0.12), YELLOW, VERM);
+    // Cabin.
+    fillRect(cv, x + Math.round(w * 0.62), y + Math.round(h * 0.26), Math.round(w * 0.12), Math.round(h * 0.12), WHITE);
+  },
+
+  // 15. WLFI crash: dark board, plunging chart, falling coin.
+  crypto(cv, x, y, w, h) {
+    fillRect(cv, x, y, w, h, [30, 38, 54]);
+    // Faint grid.
+    for (let i = 1; i < 4; i++) {
+      line(cv, x, y + Math.round((h / 4) * i), x + w, y + Math.round((h / 4) * i), [52, 62, 84]);
+    }
+    // Falling coin.
+    fillCircle(cv, x + Math.round(w * 0.24), y + Math.round(h * 0.26), Math.round(h * 0.16), YELLOW);
+    fillCircle(cv, x + Math.round(w * 0.24), y + Math.round(h * 0.26), Math.round(h * 0.1), [200, 160, 40]);
+    line(cv, x + Math.round(w * 0.2), y + Math.round(h * 0.2), x + Math.round(w * 0.28), y + Math.round(h * 0.32), [200, 160, 40]);
+    // Plunging chart.
+    const pts = [
+      [0.08, 0.3], [0.24, 0.34], [0.38, 0.5], [0.52, 0.46], [0.66, 0.66], [0.82, 0.86],
+    ];
+    for (let i = 0; i + 1 < pts.length; i++) {
+      thickLine(cv, x + Math.round(w * pts[i][0]), y + Math.round(h * pts[i][1]),
+        x + Math.round(w * pts[i + 1][0]), y + Math.round(h * pts[i + 1][1]), VERM, 3);
+    }
+    // Down arrow head.
+    fillPoly(cv, [
+      [x + Math.round(w * 0.82), y + Math.round(h * 0.86)],
+      [x + Math.round(w * 0.74), y + Math.round(h * 0.74)],
+      [x + Math.round(w * 0.9), y + Math.round(h * 0.74)],
+    ], VERM);
+  },
+
+  // 16. Malinin on ice: skater mid-jump, rink, speed lines.
+  skater(cv, x, y, w, h) {
+    fillRect(cv, x, y, w, h, [205, 225, 235]);
+    fillRect(cv, x, y + Math.round(h * 0.78), w, h - Math.round(h * 0.78), [170, 200, 215]);
+    // Skate marks.
+    line(cv, x + Math.round(w * 0.1), y + Math.round(h * 0.82), x + Math.round(w * 0.4), y + Math.round(h * 0.88), WHITE);
+    line(cv, x + Math.round(w * 0.55), y + Math.round(h * 0.84), x + Math.round(w * 0.9), y + Math.round(h * 0.8), WHITE);
+    // Speed lines.
+    line(cv, x + Math.round(w * 0.12), y + Math.round(h * 0.3), x + Math.round(w * 0.26), y + Math.round(h * 0.3), [150, 185, 205]);
+    line(cv, x + Math.round(w * 0.08), y + Math.round(h * 0.44), x + Math.round(w * 0.24), y + Math.round(h * 0.44), [150, 185, 205]);
+    line(cv, x + Math.round(w * 0.14), y + Math.round(h * 0.58), x + Math.round(w * 0.28), y + Math.round(h * 0.58), [150, 185, 205]);
+    // Skater: head, torso leaning, arms up, legs split mid-jump.
+    const sx = x + Math.round(w * 0.5), sy = y + Math.round(h * 0.34);
+    fillCircle(cv, sx, sy, 6, INK);
+    thickLine(cv, sx, sy + 6, sx - 4, sy + 26, VERM, 4);
+    thickLine(cv, sx - 2, sy + 10, sx - 18, sy - 4, INK, 3);
+    thickLine(cv, sx + 2, sy + 10, sx + 16, sy - 6, INK, 3);
+    thickLine(cv, sx - 4, sy + 26, sx - 14, sy + 44, INK, 3);
+    thickLine(cv, sx - 4, sy + 26, sx + 16, sy + 40, INK, 3);
+  },
 };
